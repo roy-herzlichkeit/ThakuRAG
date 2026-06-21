@@ -1,0 +1,19 @@
+[project]
+name = "thakurag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=0.5.0",
+    "dotenv>=0.9.9",
+    "langchain-chroma>=0.1.0",
+    "langchain-community>=0.2.0",
+    "langchain-core>=0.2.0",
+    "langchain-huggingface>=0.0.3",
+    "numpy>=1.26.0",
+    "openai>=2.43.0",
+    "scikit-learn>=1.4.0",
+    "sentence-transformers>=2.7.0",
+    "torch>=2.2.0",
+]
