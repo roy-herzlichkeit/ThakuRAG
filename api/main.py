@@ -18,7 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from api.dependencies import initialize_rag, shutdown_rag
-from api.routes import chat
+from api.routes import chat, ops
 
 # ---------------------------------------------------------------------------
 # Logging configuration
@@ -32,17 +32,7 @@ logging.basicConfig(
 logger = logging.getLogger("ThakuRAG.api")
 
 
-# ---------------------------------------------------------------------------
-# Health response model
-# ---------------------------------------------------------------------------
 
-class HealthResponse(BaseModel):
-    """Response model for the health check endpoint."""
-
-    status: str = Field(..., description="Health status of the API", example="healthy")
-
-
-# ---------------------------------------------------------------------------
 # Lifespan context manager
 # ---------------------------------------------------------------------------
 
@@ -108,32 +98,8 @@ app.add_middleware(
 
 # ---------------------------------------------------------------------------
 # Include routers
-# ---------------------------------------------------------------------------
-
 app.include_router(chat.router, prefix="/api/v1", tags=["chat"])
-
-
-# ---------------------------------------------------------------------------
-# Health check endpoint
-# ---------------------------------------------------------------------------
-
-@app.get(
-    "/health",
-    response_model=HealthResponse,
-    tags=["health"],
-    summary="Health check",
-    description="Returns the health status of the API.",
-)
-async def health_check() -> HealthResponse:
-    """
-    Health endpoint to verify the service is running.
-
-    Returns:
-        HealthResponse: JSON with status "healthy".
-    """
-    # Optionally, you can add checks for DB connectivity, etc.
-    # For now, we assume if we're responding, the API is healthy.
-    return HealthResponse(status="healthy")
+app.include_router(ops.router, prefix="/api/v1")
 
 
 # ---------------------------------------------------------------------------

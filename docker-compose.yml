@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: thakurag_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist ChromaDB between container restarts
+      - chroma_data:/app/chroma_db
+    env_file:
+      - .env
+    environment:
+      # Inject any missing defaults if necessary
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+    restart: unless-stopped
+    healthcheck:
+      # Healthcheck using curl on the /health endpoint
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      # Give the container 40 seconds to start (ChromaDB init can take a moment)
+      start_period: 40s
+
+volumes:
+  chroma_data:
+    name: thakurag_chroma_data

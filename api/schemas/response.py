@@ -109,3 +109,17 @@ class HealthResponse(BaseModel):
     )
 
     model_config = {"json_schema_extra": {"examples": [{"status": "healthy"}]}}
+
+
+class VersionResponse(BaseModel):
+    """
+    Response model for the version endpoint.
+    """
+
+    version: str = Field(
+        ...,
+        description="Current version of the API.",
+        examples=["1.0.0"],
+    )
+
+    model_config = {"json_schema_extra": {"examples": [{"version": "1.0.0"}]}}
