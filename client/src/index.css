@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-bengali: "Noto Serif Bengali", serif;
+
+  --color-brand-bg: #F8F4EC;
+  --color-brand-primary: #3D2F1C;
+  --color-brand-accent: #A67C52;
+  --color-brand-secondary: #6B5640;
+  --color-brand-text: #1A1A1A;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom Utilities for Bengali Background Letters */
+@layer utilities {
+  .bengali-letter {
+    font-family: var(--font-bengali);
+    position: absolute;
+    opacity: 0.04;
+    user-select: none;
+    pointer-events: none;
+    color: var(--color-brand-primary);
+  }
+}
