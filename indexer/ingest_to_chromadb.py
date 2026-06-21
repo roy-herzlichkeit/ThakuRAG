@@ -44,7 +44,8 @@ embedding_fn = HuggingFaceEmbeddings(
 # 3. Ingest into ChromaDB (persistent local store)
 # ---------------------------------------------------------------------------
 
-CHROMA_DIR = str(Path(__file__).parent.parent / "chroma_db")
+default_chroma_dir = str(Path(__file__).parent.parent / "chroma_db")
+CHROMA_DIR = os.getenv("CHROMA_DIR", default_chroma_dir)
 
 vector_store = Chroma.from_documents(
     documents=documents,

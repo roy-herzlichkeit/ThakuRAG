@@ -92,8 +92,8 @@ logger = logging.getLogger("ThakuRAG.Generator")
 
 load_dotenv()
 
-DEEPSEEK_BASE_URL: str = "https://api.deepseek.com"
-DEEPSEEK_MODEL: str = "deepseek-chat"
+DEEPSEEK_BASE_URL: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+DEEPSEEK_MODEL: str = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 DEEPSEEK_API_KEY=os.environ.get("DEEPSEEK_API_KEY")
 
 # Generation parameters

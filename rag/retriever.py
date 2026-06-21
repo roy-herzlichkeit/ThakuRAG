@@ -38,8 +38,10 @@ Python  : 3.10+
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 from typing import Optional
+from dotenv import load_dotenv
 
 import numpy as np
 from langchain_chroma import Chroma
@@ -51,12 +53,15 @@ from sklearn.metrics.pairwise import cosine_similarity
 # Configuration constants
 # ---------------------------------------------------------------------------
 
+load_dotenv()
+
 # Must match the model used in semantic_chunker.py / ingest_to_chromadb.py.
 # Changing this without re-indexing will produce garbage retrieval results.
-EMBED_MODEL_NAME: str = "all-MiniLM-L6-v2"
+EMBED_MODEL_NAME: str = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
 
 # Path to the persisted ChromaDB directory (relative to project root).
-CHROMA_DIR: str = str(Path(__file__).parent.parent / "chroma_db")
+default_chroma_dir = str(Path(__file__).parent.parent / "chroma_db")
+CHROMA_DIR: str = os.getenv("CHROMA_DIR", default_chroma_dir)
 
 # Collection name written by ingest_to_chromadb.py.
 COLLECTION_NAME: str = "tagore_corpus"

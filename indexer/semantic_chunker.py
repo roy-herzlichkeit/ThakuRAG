@@ -60,7 +60,7 @@ ASSETS_DIR = Path("./assets")
 MIN_WORDS = 300          # merge chunks smaller than this
 MAX_WORDS = 1000         # split chunks larger than this
 SIMILARITY_PERCENTILE = 20   # bottom N-th percentile of similarity = breakpoint
-EMBED_MODEL_NAME = "all-MiniLM-L6-v2"  # fast, good quality for semantic similarity
+EMBED_MODEL_NAME = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
 
 # ---------------------------------------------------------------------------
 # Logging Setup
