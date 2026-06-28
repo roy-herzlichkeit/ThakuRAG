@@ -1,6 +1,14 @@
 # semantic_chunker.py — Python dependencies
 # Install with: pip install -r requirements.txt
 
+# FastAPI server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-dotenv>=1.0.0
+
+# LLM client (DeepSeek uses OpenAI-compatible API)
+openai>=1.30.0
+
 # LangChain core (Document type + ChromaDB integration)
 langchain-core>=0.2.0
 langchain-community>=0.2.0
@@ -19,5 +27,5 @@ torch>=2.2.0          # or: onnxruntime>=1.18.0 (lighter alternative)
 # ChromaDB (vector store for RAG ingestion)
 chromadb>=0.5.0
 
-# Optional: HuggingFace embeddings via LangChain
+# HuggingFace embeddings via LangChain
 langchain-huggingface>=0.0.3

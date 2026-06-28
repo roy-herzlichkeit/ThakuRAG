@@ -20,7 +20,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 
 # 1. Force install CPU-only PyTorch from their exclusive index (guarantees no CUDA bloat)
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+# We also delete the massive PyTorch test suite folder to save ~300MB of disk space
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && \
+    rm -rf /usr/local/lib/python3.13/site-packages/torch/test
 
 # 2. Install remaining Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
