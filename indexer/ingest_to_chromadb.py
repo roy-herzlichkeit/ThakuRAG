@@ -28,7 +28,7 @@ load_dotenv()
 chunker = TagoreSemanticChunker()
 documents = chunker.chunk_corpus(assets_dir=ASSETS_DIR)
 
-print(f"\n✓ {len(documents)} chunks ready for ingestion.")
+print(f"\n> {len(documents)} chunks ready for ingestion.")
 
 # ---------------------------------------------------------------------------
 # 2. Create embedding function (same model used for chunking)
@@ -55,7 +55,7 @@ vector_store = Chroma.from_documents(
     collection_metadata={"hnsw:space": "cosine"},
 )
 
-print(f"✓ Ingested {len(documents)} chunks into ChromaDB at '{CHROMA_DIR}'.")
+print(f"> Ingested {len(documents)} chunks into ChromaDB at '{CHROMA_DIR}'.")
 
 # ---------------------------------------------------------------------------
 # 4. Smoke-test retrieval
@@ -81,4 +81,4 @@ for query in test_queries:
           f"{top.metadata['book_title']} / {top.metadata['section_title'] or '—'}")
     print(f"  Preview   : {top.page_content[:150].replace(chr(10), ' ')}…")
 
-print("\n✓ ChromaDB ingestion and retrieval verified.")
+print("\n> ChromaDB ingestion and retrieval verified.")
