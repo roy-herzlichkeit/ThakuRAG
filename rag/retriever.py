@@ -61,8 +61,7 @@ EMBED_MODEL_NAME: str = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
 
 # Path to the persisted ChromaDB directory (relative to project root).
 default_chroma_dir = str(Path(__file__).parent.parent / "chroma_db")
-CHROMA_DIR: str = os.getenv("CHROMA_DIR", default_chroma_dir)
-
+CHROMA_DIR = os.getenv("CHROMA_DIR", "./chroma_db")
 # Collection name written by ingest_to_chromadb.py.
 COLLECTION_NAME: str = "tagore_corpus"
 

@@ -9,6 +9,7 @@ Usage:
 """
 
 from pathlib import Path
+import sys
 
 import os
 import chromadb
@@ -16,6 +17,9 @@ from chromadb.config import Settings
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from dotenv import load_dotenv
+
+if __package__ is None or __package__ == "":
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from indexer.semantic_chunker import TagoreSemanticChunker, ASSETS_DIR, EMBED_MODEL_NAME
 
@@ -28,7 +32,7 @@ load_dotenv()
 chunker = TagoreSemanticChunker()
 documents = chunker.chunk_corpus(assets_dir=ASSETS_DIR)
 
-print(f"\n> {len(documents)} chunks ready for ingestion.")
+print(f"\n✓ {len(documents)} chunks ready for ingestion.")
 
 # ---------------------------------------------------------------------------
 # 2. Create embedding function (same model used for chunking)
@@ -45,8 +49,7 @@ embedding_fn = HuggingFaceEmbeddings(
 # ---------------------------------------------------------------------------
 
 default_chroma_dir = str(Path(__file__).parent.parent / "chroma_db")
-CHROMA_DIR = os.getenv("CHROMA_DIR", default_chroma_dir)
-
+CHROMA_DIR = os.getenv("CHROMA_DIR", "./chroma_db")
 vector_store = Chroma.from_documents(
     documents=documents,
     embedding=embedding_fn,
@@ -55,7 +58,7 @@ vector_store = Chroma.from_documents(
     collection_metadata={"hnsw:space": "cosine"},
 )
 
-print(f"> Ingested {len(documents)} chunks into ChromaDB at '{CHROMA_DIR}'.")
+print(f"✓ Ingested {len(documents)} chunks into ChromaDB at '{CHROMA_DIR}'.")
 
 # ---------------------------------------------------------------------------
 # 4. Smoke-test retrieval
@@ -81,4 +84,4 @@ for query in test_queries:
           f"{top.metadata['book_title']} / {top.metadata['section_title'] or '—'}")
     print(f"  Preview   : {top.page_content[:150].replace(chr(10), ' ')}…")
 
-print("\n> ChromaDB ingestion and retrieval verified.")
+print("\n✓ ChromaDB ingestion and retrieval verified.")
